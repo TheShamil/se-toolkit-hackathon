@@ -1,0 +1,35 @@
+{
+  "providers": {
+    "custom": {
+      "apiKey": "",
+      "apiBase": "http://localhost:8080/v1",
+      "model": ""
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": "",
+      "skill": "nutrition-advisor"
+    }
+  },
+  "gateway": {
+    "host": "0.0.0.0",
+    "port": 8765
+  },
+  "channels": {
+    "webchat": {
+      "enabled": false,
+      "host": "0.0.0.0",
+      "port": 8765
+    }
+  },
+  "tools": {
+    "mcpServers": {
+      "nutrition": {
+        "command": "/app/nanobot/.venv/bin/python",
+        "args": ["-m", "mcp_nutrition"],
+        "env": {}
+      }
+    }
+  }
+}

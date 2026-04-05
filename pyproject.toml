@@ -1,0 +1,99 @@
+[tool.uv.workspace]
+members = [
+  "backend",
+  "mcp/mcp-nutrition",
+  "nanobot",
+  "client-telegram-bot",
+  "nanobot-websocket-channel/nanobot-channel-protocol",
+  "nanobot-websocket-channel/nanobot-webchat",
+]
+
+[tool.uv.sources]
+mcp-nutrition = { workspace = true }
+nanobot-channel-protocol = { workspace = true }
+nanobot-webchat = { workspace = true }
+
+[dependency-groups]
+dev = [
+  "poethepoet==0.42.1",
+  "pyright==1.1.408",
+  "pytest==9.0.2",
+  "pytest-asyncio==1.3.0",
+  "ruff==0.15.8",
+  "ty==0.0.26",
+]
+
+[tool.ruff]
+
+[tool.ruff.lint]
+select = ["RET503"]
+
+[tool.poe.tasks]
+
+[tool.poe.tasks.dev]
+help = "Run server after static analysis"
+sequence = ["check", "dev-unsafe"]
+
+[tool.poe.tasks.dev-unsafe]
+help = "Run server without static analysis"
+cmd = "python -m nutrition_backend.run"
+
+[tool.poe.tasks.check]
+help = "Format, lint, typecheck"
+sequence = ["format", "lint", "typecheck"]
+
+[tool.poe.tasks.typecheck]
+help = "Run all typecheckers"
+sequence = ["ty-check", "pyright-check"]
+
+[tool.poe.tasks.ty-check]
+help = "Run the 'ty' typechecker"
+cmd = "ty check"
+
+[tool.poe.tasks.pyright-check]
+help = "Run the 'pyright' typechecker"
+cmd = "pyright"
+
+[tool.poe.tasks.lint]
+help = "Run the 'ruff' linter"
+cmd = "ruff check"
+
+[tool.poe.tasks.format]
+help = "Run the 'ruff' formatter"
+cmd = "ruff format"
+
+[tool.poe.tasks.test-unit]
+help = "Run unit tests"
+cmd = "pytest backend/tests/unit"
+
+[tool.pyright]
+include = [
+  "backend",
+  "mcp",
+  "client-telegram-bot",
+]
+extraPaths = [
+  "backend/src",
+  "mcp/mcp-nutrition/src",
+  "client-telegram-bot/src",
+]
+exclude = ["**/__pycache__", "**/node_modules", "**/.*", ".venv", ".direnv"]
+typeCheckingMode = "strict"
+reportAssignmentType = "none"
+reportIncompatibleVariableOverride = "none"
+reportUnknownMemberType = "none"
+reportMissingTypeStubs = "none"
+reportArgumentType = "none"
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend/src"]
+asyncio_mode = "auto"
+
+[tool.ty.src]
+include = [
+  "backend",
+  "mcp",
+]
+
+[tool.ty.rules]
