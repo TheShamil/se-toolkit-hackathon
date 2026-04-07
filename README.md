@@ -4,9 +4,19 @@ An intelligent Telegram bot that logs your meals and gives personalized nutritio
 
 ## Demo
 
+Meal logging:
+
 ![Meal logging](screenshots/meal_logging.png)
 
+History of meals:
+
+![History of meals](screenshots/history.png)
+
+AI advice:
+
 ![AI advice](screenshots/advice.png)
+
+General question:
 
 ![General question](screenshots/general_question.png)
 
@@ -82,7 +92,7 @@ Ubuntu 24.04 (VM or bare metal).
 
 - Docker and Docker Compose v2
 - A Telegram bot token from [@BotFather](https://t.me/BotFather)
-- An LLM API key (OpenAI-compatible, e.g. Qwen Code API, OpenAI, or local Ollama)
+- Access to an OpenAI-compatible LLM API (e.g. OpenAI, Qwen, or local Ollama)
 
 ### Step-by-step
 
@@ -99,9 +109,11 @@ Ubuntu 24.04 (VM or bare metal).
    Edit `.env` and set at minimum:
    - `BOT_TOKEN` — your Telegram bot token
    - `LLM_API_KEY` — your LLM API key
-   - `LLM_API_BASE_URL` — your LLM API endpoint (e.g. `http://host:port/v1`)
-   - `LLM_API_MODEL` — model name (e.g. `coder-model`)
+   - `LLM_API_BASE_URL` — your LLM API endpoint (e.g. `https://api.openai.com/v1`)
+   - `LLM_API_MODEL` — model name (e.g. `gpt-4o-mini`)
    - `NANOBOT_ACCESS_KEY` — any password you choose
+
+   > **Note:** You need access to an OpenAI-compatible LLM API. Set `LLM_API_BASE_URL` and `LLM_API_KEY` in `.env` before starting.
 
 3. Start all services:
    ```bash
